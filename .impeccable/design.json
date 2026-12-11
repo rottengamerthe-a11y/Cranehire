@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T21:02:33.1609758+05:30",
+  "title": "Design System: CraneHire Desk",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "tonalRamp": ["#2e2c1f", "#55502a", "#77703b", "#998f4c", "#b3a966", "#c4bc88", "#dad6be", "#f3f3f1"]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Drawing Ground",
+        "tonalRamp": ["#272923", "#434837", "#5d654e", "#788264", "#919b7d", "#aab19a", "#ced1c7", "#f2f3f2"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "tonalRamp": ["#22292b", "#34474c", "#48636a", "#5d7f89", "#7698a2", "#95afb7", "#c4d0d4", "#f2f3f3"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Steel",
+        "tonalRamp": ["#252827", "#3c4442", "#545f5c", "#6c7a77", "#859390", "#a0aba9", "#cacecd", "#f2f2f2"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Construction Rule",
+        "tonalRamp": ["#252825", "#3b443b", "#536053", "#6a7b6a", "#849584", "#9fac9f", "#c9cfc9", "#f2f2f2"]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "tonalRamp": ["#272a26", "#3f483f", "#586458", "#728072", "#8c998c", "#a7b1a7", "#cdd2cd", "#f2f2f2"]
+      },
+      "oxide-orange": {
+        "role": "primary",
+        "displayName": "Oxide Orange",
+        "tonalRamp": ["#342119", "#65301a", "#8d4325", "#b65730", "#cf7049", "#da9072", "#e4c2b4", "#f4f2f1"]
+      },
+      "oxide-orange-deep": {
+        "role": "primary",
+        "displayName": "Deep Oxide",
+        "tonalRamp": ["#342018", "#662e19", "#8f4023", "#b8532d", "#d26c47", "#dc8d70", "#e5c1b3", "#f4f2f1"]
+      },
+      "drawing-board": {
+        "role": "neutral",
+        "displayName": "Drawing-Board Green",
+        "tonalRamp": ["#212b2c", "#314c4f", "#456a6e", "#58898d", "#72a2a7", "#91b7ba", "#c3d4d5", "#f2f3f3"]
+      },
+      "rail-active": {
+        "role": "neutral",
+        "displayName": "Active Rail Green",
+        "tonalRamp": ["#222a2b", "#334a4c", "#48686b", "#5d8589", "#769fa2", "#94b4b7", "#c4d3d4", "#f2f3f3"]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Workspace Headline",
+        "purpose": "Compact page titles that establish the current workspace."
+      },
+      "title": {
+        "displayName": "Section Title",
+        "purpose": "Short headings for registers, panels, and document areas."
+      },
+      "body": {
+        "displayName": "Operational Body",
+        "purpose": "Readable supporting copy and record details."
+      },
+      "label": {
+        "displayName": "Control Label",
+        "purpose": "Compact metadata and concise control labels."
+      },
+      "reference": {
+        "displayName": "Record Mono",
+        "purpose": "Enquiry, quotation, and job identifiers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "drawer-overlay",
+        "value": "-8px 0 22px rgba(22,34,32,.12)",
+        "purpose": "Separate the enquiry detail drawer from the underlying register."
+      },
+      {
+        "name": "toast-overlay",
+        "value": "0 5px 20px rgba(32,43,35,.12)",
+        "purpose": "Give transient confirmation messages enough separation to be noticed."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #e8c9b5",
+        "purpose": "Make focused form controls easy to identify."
+      }
+    ],
+    "motion": [
+      {
+        "name": "workspace-ease",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Ease drawer and transient overlay movement."
+      },
+      {
+        "name": "control-response",
+        "value": "120ms–160ms",
+        "purpose": "Keep hover and selection feedback immediate and restrained."
+      }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1180px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "mobile", "value": "760px" },
+      { "name": "compact", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The leading action within a local workflow.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Create enquiry</button>",
+      "css": ".ds-button-primary { min-height: 37px; padding: 0 14px; border: 1px solid transparent; border-radius: 3px; color: #fff; background: var(--orange); font: 600 11px/1.2 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; cursor: pointer; transition: background .15s ease, color .15s ease; } .ds-button-primary:hover:not(:disabled) { background: var(--orange-dark); } .ds-button-primary:focus-visible { outline: 3px solid #d27b54; outline-offset: 3px; } .ds-button-primary:disabled { opacity: .58; cursor: not-allowed; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A secondary action that stays clear without competing with the primary.",
+      "html": "<button class=\"ds-button-quiet\" type=\"button\">Cancel</button>",
+      "css": ".ds-button-quiet { min-height: 37px; padding: 0 14px; border: 1px solid #cbd3ce; border-radius: 3px; color: #465653; background: var(--paper); font: 600 11px/1.2 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; cursor: pointer; transition: background .15s ease, border-color .15s ease; } .ds-button-quiet:hover:not(:disabled) { border-color: #aab8b1; background: #eeefe8; } .ds-button-quiet:focus-visible { outline: 3px solid #d27b54; outline-offset: 3px; } .ds-button-quiet:disabled { opacity: .58; cursor: not-allowed; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "A compact, labeled search control for operational registers.",
+      "html": "<label class=\"ds-search\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"10.8\" cy=\"10.8\" r=\"6.8\"></circle><path d=\"m16 16 5 5\"></path></svg><input type=\"search\" aria-label=\"Search enquiries\" placeholder=\"Search enquiries\"></label>",
+      "css": ".ds-search { width: 205px; height: 35px; display: flex; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid #cbd3ce; border-radius: 2px; color: #778580; background: var(--paper); } .ds-search svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; } .ds-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: 400 12px/1.4 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; } .ds-search:focus-within { border-color: #b65b35; outline: 2px solid #e8c9b5; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "A readable status label paired with a visual marker.",
+      "html": "<span class=\"ds-status-new\"><span aria-hidden=\"true\"></span>New</span>",
+      "css": ".ds-status-new { display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; border: 1px solid #9f4d2a; border-radius: 2px; color: #9f4d2a; background: #f8ece5; font: 600 10px/1.2 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; } .ds-status-new > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; } .ds-status-new:focus-visible { outline: 3px solid #d27b54; outline-offset: 2px; }"
+    },
+    {
+      "name": "Workspace Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "A restrained rail entry with a clear selected state.",
+      "html": "<button class=\"ds-nav-item\" type=\"button\" aria-current=\"page\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"></rect></svg><span>Overview</span></button>",
+      "css": ".ds-nav-item { position: relative; width: 100%; min-height: 41px; display: flex; align-items: center; gap: 11px; padding: 0 11px; border: 1px solid transparent; border-radius: 3px; color: #c3cfcb; background: transparent; text-align: left; font: 500 12px/1.2 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; cursor: pointer; transition: background .16s ease, color .16s ease; } .ds-nav-item svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; } .ds-nav-item:hover { color: #fff; background: #304648; } .ds-nav-item[aria-current=\"page\"] { color: #fff; background: var(--sidebar-soft); } .ds-nav-item[aria-current=\"page\"]::before { position: absolute; inset: 6px auto 6px -15px; width: 3px; background: #d68159; content: \"\"; } .ds-nav-item:focus-visible { outline: 3px solid #d27b54; outline-offset: 3px; }"
+    },
+    {
+      "name": "Record Reference",
+      "kind": "custom",
+      "refersTo": "reference-tag",
+      "description": "A compact identifier treatment used to anchor customer and job records.",
+      "html": "<span class=\"ds-reference\">CH-2601-7KQ2</span>",
+      "css": ".ds-reference { display: inline-block; padding: 3px 6px; border-left: 2px solid #bf6943; color: #82472f; background: #f2eee4; font: 500 10px/1.3 \"IBM Plex Mono\", Consolas, monospace; letter-spacing: -.025em; white-space: nowrap; }"
+    },
+    {
+      "name": "Quotation Document Surface",
+      "kind": "card",
+      "refersTo": "quotation-sheet",
+      "description": "A restrained document surface with legible commercial totals.",
+      "html": "<article class=\"ds-quotation\"><header><span>QUOTATION</span><strong>QT-26-1001</strong></header><dl><div><dt>Subtotal</dt><dd>£1,250.00</dd></div><div class=\"ds-quotation-total\"><dt>Total</dt><dd>£1,250.00</dd></div></dl></article>",
+      "css": ".ds-quotation { max-width: 560px; padding: 24px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); } .ds-quotation header { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } .ds-quotation header span { color: var(--muted); font: 600 10px/1.3 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; letter-spacing: .06em; } .ds-quotation header strong { color: var(--orange-dark); font: 500 12px/1.3 \"IBM Plex Mono\", Consolas, monospace; } .ds-quotation dl { margin: 18px 0 0; } .ds-quotation dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; } .ds-quotation dt { color: var(--muted); font: 400 12px/1.4 \"IBM Plex Sans\", \"Segoe UI\", sans-serif; } .ds-quotation dd { margin: 0; font: 500 12px/1.4 \"IBM Plex Mono\", Consolas, monospace; font-variant-numeric: tabular-nums; } .ds-quotation .ds-quotation-total { margin-top: 5px; border-top: 1px solid var(--line); } .ds-quotation-total dt, .ds-quotation-total dd { color: var(--ink); font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Issue Set",
+    "overview": "The workspace borrows its cadence from a field-issued drawing set: records are labeled, routes are disciplined, and important actions sit on a quiet operational surface. Warm drafting stock is balanced by a deep green-charcoal rail; oxide orange acts like a revision mark, guiding attention without becoming the whole interface.\n\nPrecision comes from alignment, typography, and fine construction rules rather than ornamental chrome. Each workspace has its own hierarchy: the overview leads with live requests and due actions, while conversations, quotations, and operational registers use formats suited to their work.",
+    "keyCharacteristics": [
+      "Warm, paper-like work surfaces against a restrained drafting ground.",
+      "Compact record references and clearly differentiated operational states.",
+      "Dense information arranged with editorial spacing and thin rules."
+    ],
+    "rules": [
+      {
+        "name": "The Marking Rule",
+        "body": "Orange identifies an action, selected state, or record landmark; it is not a general-purpose decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Record-First Rule",
+        "body": "Use monospaced type for identifiers and technical values; keep names and explanatory copy in the sans-serif family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Surface Rule",
+        "body": "Do not elevate ordinary information panels; use a tonal surface or rule before reaching for a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do lead operational pages with the records and actions staff need next.",
+      "Do use fine rules, spacing, and alignment to organize dense information.",
+      "Do preserve a visible focus treatment and keyboard-operable controls.",
+      "Do use real persisted values and honest empty states."
+    ],
+    "donts": [
+      "Don't use orange as a generic decoration or apply it to every control.",
+      "Don't wrap every section in a nested card or add shadows to flat work surfaces.",
+      "Don't hide essential filters or create page-level horizontal overflow on mobile.",
+      "Don't use color alone to communicate status."
+    ]
+  }
+}

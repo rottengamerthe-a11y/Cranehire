@@ -1,0 +1,18 @@
+{
+  "purpose": "Visual review of the CraneHire Desk redesign",
+  "source": "Local CraneHire Desk application with fictional demo records",
+  "captures": {
+    "desktop.png": {
+      "route": "Overview",
+      "viewport": "Desktop",
+      "rasterDimensions": [2145, 1365]
+    },
+    "mobile.png": {
+      "route": "Enquiries",
+      "viewport": "390x844 CSS pixels with mobile emulation",
+      "documentWidthCssPixels": 390,
+      "rasterDimensions": [585, 1152],
+      "croppedToApplicationViewport": true
+    }
+  }
+}

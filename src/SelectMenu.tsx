@@ -1,4 +1,5 @@
 import { CSSProperties, KeyboardEvent, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export type SelectOption<T extends string> = {
   value: T;
@@ -93,8 +94,18 @@ export function SelectMenu<T extends string>({
   useLayoutEffect(() => {
     if (!open) return;
     positionMenu();
-    optionRefs.current[activeIndex]?.focus();
-    optionRefs.current[activeIndex]?.scrollIntoView({ block: "nearest" });
+    const option = optionRefs.current[activeIndex];
+    if (!option) return;
+    option.focus({ preventScroll: true });
+    const list = menuRef.current;
+    if (!list) return;
+    // Scroll only the list, never the document: the list is portalled and is
+    // still at its default body position on the first render, so a native
+    // scrollIntoView would scroll the page behind the dropdown.
+    const optionTop = option.offsetTop;
+    const optionBottom = optionTop + option.offsetHeight;
+    if (optionTop < list.scrollTop) list.scrollTop = optionTop;
+    else if (optionBottom > list.scrollTop + list.clientHeight) list.scrollTop = optionBottom - list.clientHeight;
   }, [activeIndex, open, positionMenu]);
 
   useEffect(() => {
@@ -171,27 +182,30 @@ export function SelectMenu<T extends string>({
         <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
-    {open && <div ref={menuRef} id={listId} className="select-menu-list" role="listbox" aria-label={ariaLabel} style={menuPosition}>
-      {options.map((option, index) => <div
-        key={option.value}
-        ref={(element) => { optionRefs.current[index] = element; }}
-        id={`${listId}-${index}`}
-        className={`select-menu-option ${index === activeIndex ? "active" : ""}`}
-        role="option"
-        aria-selected={option.value === value}
-        aria-disabled={option.disabled || undefined}
-        tabIndex={!option.disabled && index === activeIndex ? 0 : -1}
-        onClick={(event) => {
-          event.preventDefault();
-          chooseOption(index);
-        }}
-        onKeyDown={(event) => handleOptionKeyDown(event, index)}
-      >
-        <span>{option.label}</span>
-        {option.value === value && <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-          <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>}
-      </div>)}
-    </div>}
+    {open && createPortal(
+      <div ref={menuRef} id={listId} className="select-menu-list" role="listbox" aria-label={ariaLabel} style={menuPosition}>
+        {options.map((option, index) => <div
+          key={option.value}
+          ref={(element) => { optionRefs.current[index] = element; }}
+          id={`${listId}-${index}`}
+          className={`select-menu-option ${index === activeIndex ? "active" : ""}`.trim()}
+          role="option"
+          aria-selected={option.value === value}
+          aria-disabled={option.disabled || undefined}
+          tabIndex={!option.disabled && index === activeIndex ? 0 : -1}
+          onClick={(event) => {
+            event.preventDefault();
+            chooseOption(index);
+          }}
+          onKeyDown={(event) => handleOptionKeyDown(event, index)}
+        >
+          <span>{option.label}</span>
+          {option.value === value && <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+            <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>}
+        </div>)}
+      </div>,
+      document.body,
+    )}
   </span>;
 }

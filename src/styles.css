@@ -1696,8 +1696,10 @@ input[type="date"] {
 }
 
 .select-menu-list {
+  z-index: 90;
   max-height: 280px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 5px;
   border: 1px solid var(--rule);
   border-radius: 8px;
